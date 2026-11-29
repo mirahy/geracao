@@ -138,6 +138,17 @@ class EnergyDashboard
         return $result;
     }
 
+    /**
+     * Média mensal da geração das placas no período filtrado: considera só os meses em que a geração foi
+     * informada (meses sem lançamento não entram como zero).
+     */
+    public function generationAverage(): ?float
+    {
+        $informed = array_values(array_filter($this->generationSeries()['generated'], fn ($kwh) => $kwh !== null));
+
+        return $informed === [] ? null : round(array_sum($informed) / count($informed), 2);
+    }
+
     /** Tarifa (R$/kWh) do mês: da fatura da UC geradora; senão a última conhecida; senão o padrão. */
     private function tariffFor(string $month): float
     {
