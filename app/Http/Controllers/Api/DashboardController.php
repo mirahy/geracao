@@ -37,7 +37,7 @@ class DashboardController extends Controller
             'months' => $dashboard->months(),
             'labels' => $dashboard->labels(),
             'totals' => $dashboard->totals(),
-            'generation' => $dashboard->generationSeries(),
+            'generation' => [...$dashboard->generationSeries(), 'average' => $dashboard->generationAverage()],
             'consumption' => $dashboard->consumptionSeries(),
             'cost' => $dashboard->savingsSeries(),
             'units' => $dashboard->unitsSummary()->map(fn (array $row) => [
